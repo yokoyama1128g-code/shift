@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日本橋下剋上 シフト</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800;900&display=swap');
+
+:root {
+  --bg: #fff8f0;
+  --surface: #ffffff;
+  --primary: #ff5a36;
+  --primary-light: #fff0ec;
+  --accent: #ffb347;
+  --dark: #1a1a1a;
+  --muted: #999;
+  --border: #f0e8e0;
+  --green: #2ecc71;
+  --blue: #3498db;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'M PLUS Rounded 1c', sans-serif;
+  background: var(--bg);
+  color: var(--dark);
+  min-height: 100vh;
+  padding-bottom: 40px;
+}
+
+/* ===== HEADER ===== */
+.header {
+  background: var(--primary);
+  padding: 20px 16px 16px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.header::before {
+  content: '';
+  position: absolute;
+  bottom: -20px; left: 50%;
+  transform: translateX(-50%);
+  width: 110%;
+  height: 40px;
+  background: var(--bg);
+  border-radius: 50% 50% 0 0;
+}
+.header h1 {
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+}
+.header .sub {
+  color: rgba(255,255,255,0.8);
+  font-size: 0.75rem;
+  margin-top: 4px;
+}
+
+/* ===== TABS ===== */
+.tabs {
+  display: flex;
+  gap: 8px;
+  padding: 28px 16px 12px;
+  justify-content: center;
+}
+.tab {
+  flex: 1;
+  max-width: 160px;
+  padding: 10px 8px;
+  border-radius: 12px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.15s;
+  text-align: center;
+}
+.tab.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+/* ===== SECTION ===== */
+.section {
+  display: none;
+  padding: 0 16px;
+  animation: up 0.2s ease;
+}
+.section.active { display: block; }
+@keyframes up {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== TODAY CARD ===== */
+.today-header {
+  text-align: center;
+  margin-bottom: 16px;
+}
+.today-date {
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: var(--primary);
+  line-height: 1;
+}
+.today-weekday {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.date-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.nav-btn {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s;
+  font-family: inherit;
+}
+.nav-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+.staff-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.staff-card {
+  background: var(--surface);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1.5px solid var(--border);
+  animation: up 0.2s ease both;
+}
+.staff-card:nth-child(1) { animation-delay: 0.03s; }
+.staff-card:nth-child(2) { animation-delay: 0.06s; }
+.staff-card:nth-child(3) { animation-delay: 0.09s; }
+.staff-card:nth-child(4) { animation-delay: 0.12s; }
+
+.avatar {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+  font-weight: 900;
+  flex-shrink: 0;
+  color: #fff;
+}
+
+.staff-name {
+  font-weight: 800;
+  font-size: 1rem;
+}
+.staff-time {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.time-badge {
+  margin-left: auto;
+  background: var(--primary-light);
+  color: var(--primary);
+  border-radius: 8px;
+  padding: 5px 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.no-staff {
+  text-align: center;
+  padding: 32px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ===== SEARCH SECTION ===== */
+.search-wrap {
+  position: relative;
+  margin-bottom: 16px;
+}
+.search-wrap input {
+  width: 100%;
+  padding: 12px 16px 12px 44px;
+  border-radius: 12px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--dark);
+  outline: none;
+  transition: border 0.15s;
+}
+.search-wrap input:focus { border-color: var(--primary); }
+.search-icon {
+  position: absolute;
+  left: 14px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.1rem;
+  pointer-events: none;
+}
+
+.name-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.pill {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.13s;
+}
+.pill.active, .pill:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-light);
+}
+
+.person-result { }
+
+.person-title {
+  font-size: 1.1rem;
+  font-weight: 900;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.person-title .dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+.shift-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.shift-row {
+  background: var(--surface);
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  padding: 10px 14px;
+  display: grid;
+  grid-template-columns: 52px 1fr auto;
+  align-items: center;
+  gap: 8px;
+}
+.shift-day-num {
+  font-size: 1.3rem;
+  font-weight: 900;
+  color: var(--primary);
+  text-align: center;
+  line-height: 1;
+}
+.shift-day-week {
+  font-size: 0.62rem;
+  color: var(--muted);
+  text-align: center;
+}
+.shift-time-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.shift-time-sub {
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 1px;
+}
+.shift-hours {
+  font-size: 0.75rem;
+  background: #f0f7ff;
+  color: var(--blue);
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-weight: 700;
+}
+
+.no-result {
+  text-align: center;
+  padding: 32px;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+/* ===== COPY BUTTON (LINE用) ===== */
+.copy-section {
+  margin-top: 20px;
+  background: var(--surface);
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  padding: 16px;
+}
+.copy-section h3 {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--muted);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.copy-preview {
+  font-size: 0.8rem;
+  color: var(--dark);
+  white-space: pre-line;
+  line-height: 1.7;
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  min-height: 60px;
+}
+.copy-btn {
+  width: 100%;
+  padding: 11px;
+  border-radius: 10px;
+  border: none;
+  background: #06c755;
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: opacity 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.copy-btn:hover { opacity: 0.85; }
+.copy-btn.copied { background: var(--green); }
+
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🔥 日本橋下剋上 シフト</h1>
+  <div class="sub">5月 後半シフト表</div>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="switchTab('today')">📅 今日のシフト</button>
+  <button class="tab" onclick="switchTab('search')">🔍 名前で検索</button>
+</div>
+
+<!-- ===== TODAY ===== -->
+<div class="section active" id="sec-today">
+  <div class="today-header">
+    <div class="date-nav">
+      <button class="nav-btn" onclick="changeDay(-1)">◀</button>
+      <div>
+        <div class="today-date" id="displayDate">--日</div>
+        <div class="today-weekday" id="displayWeekday">---曜日</div>
+      </div>
+      <button class="nav-btn" onclick="changeDay(1)">▶</button>
+    </div>
+  </div>
+
+  <div class="staff-list" id="todayList"></div>
+
+  <div class="copy-section" style="margin-top:20px">
+    <h3>📋 LINEにコピー</h3>
+    <div class="copy-preview" id="copyPreview"></div>
+    <button class="copy-btn" id="copyBtn" onclick="copyToClipboard()">
+      <span>📋</span> コピーしてLINEに貼り付け
+    </button>
+  </div>
+</div>
+
+<!-- ===== SEARCH ===== -->
+<div class="section" id="sec-search">
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="名前で検索…" oninput="onSearch()" />
+  </div>
+  <div class="name-pills" id="namePills"></div>
+  <div id="personResult">
+    <div class="no-result">名前をタップ or 検索して確認！</div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// DATA
+// ============================================================
+const NAMES = ["まり","久米","しょうへい","かいせい","れな","みずき","こはる","るきや","あやな"];
+
+const AVATAR_COLORS = ["#ff5a36","#ff9f43","#10ac84","#2e86de","#8e44ad","#e17055","#00b894","#6c5ce7","#fd79a8"];
+
+const WEEKDAYS = ["日","月","火","水","木","金","土"];
+
+// シフトデータ: key = 日付(16-31), value = { name: "HH→HH" }
+const SHIFTS = {
+  16: { "まり":"10→24", "れな":"11→14", "みずき":"10.5→15" },
+  17: { "まり":"10→24", "しょうへい":"14→23", "れな":"11→14" },
+  18: { "久米":"10→23", "しょうへい":"18→23", "れな":"11→16", "るきや":"11→23" },
+  19: { "まり":"11→24", "久米":"10→22", "しょうへい":"18→23", "こはる":"11→14" },
+  20: { "まり":"12→24", "久米":"10→22", "れな":"11→23", "みずき":"10.5→15" },
+  21: { "まり":"12→24", "久米":"10→23", "れな":"11→23", "こはる":"11→14" },
+  22: { "まり":"12→24", "久米":"10→22", "しょうへい":"18→23", "かいせい":"11→17", "れな":"17→23", "みずき":"10.5→15" },
+  23: { "久米":"10→23", "しょうへい":"18→23", "かいせい":"11→17", "るきや":"11→23" },
+  24: { "久米":"10→23", "かいせい":"11→23", "こはる":"11→14" },
+  25: { "まり":"10→24", "しょうへい":"18→23", "れな":"11→14.5", "あやな":"11.5→23.5" },
+  26: { "まり":"17→24", "久米":"10→22", "かいせい":"11→23", "こはる":"11→14" },
+  27: { "まり":"12→24", "久米":"10→22", "れな":"11→23", "みずき":"10.5→15" },
+  28: { "まり":"休み", "久米":"10→23", "しょうへい":"18→23", "れな":"11→14.5", "みずき":"10.5→15", "るきや":"11→23" },
+  29: { "まり":"12→24", "久米":"10→23", "しょうへい":"18→23", "かいせい":"18→23", "れな":"11→16" },
+  30: { "まり":"12→24", "久米":"10→18", "しょうへい":"18→23", "かいせい":"11→17" },
+  31: { "まり":"10→24", "かいせい":"17→23", "れな":"11→17" },
+};
+
+// ============================================================
+// UTILS
+// ============================================================
+// 2025年5月16日 = 土曜日 を基準に曜日を計算
+function getWday(day) {
+  const base = 6; // 土曜=6
+  return WEEKDAYS[(base + (day - 16)) % 7];
+}
+
+// 出勤時間の早い順にソート（休み・なしは末尾）
+function sortByStartTime(entries) {
+  return entries.slice().sort(([, a], [, b]) => {
+    const getStart = t => {
+      if (!t || t === "休み" || t === "なし") return 99;
+      return parseFloat(t.split("→")[0]);
+    };
+    return getStart(a) - getStart(b);
+  });
+}
+
+function calcHours(timeStr) {
+  if (!timeStr || timeStr === "休み" || timeStr === "なし") return null;
+  const parts = timeStr.split("→");
+  if (parts.length !== 2) return null;
+  const h = parseFloat(parts[1]) - parseFloat(parts[0]);
+  return h > 0 ? h.toFixed(1).replace('.0','') + 'h' : null;
+}
+
+function formatTime(t) {
+  if (!t || t === "休み" || t === "なし") return t;
+  const fmt = v => {
+    const h = Math.floor(v);
+    const m = Math.round((v - h) * 60);
+    return h + (m ? `:${String(m).padStart(2,'0')}` : ':00');
+  };
+  const parts = t.split("→");
+  return fmt(parseFloat(parts[0])) + ' 〜 ' + fmt(parseFloat(parts[1]));
+}
+
+// ============================================================
+// STATE
+// ============================================================
+let currentDay = null;
+
+function initDay() {
+  const now = new Date();
+  const d = now.getDate();
+  currentDay = (d >= 16 && d <= 31) ? d : 16;
+  renderToday();
+}
+
+function changeDay(delta) {
+  const next = currentDay + delta;
+  if (next < 16 || next > 31) return;
+  currentDay = next;
+  renderToday();
+}
+
+// ============================================================
+// TODAY
+// ============================================================
+function renderToday() {
+  const dayData = SHIFTS[currentDay] || {};
+  const wday = getWday(currentDay);
+
+  document.getElementById('displayDate').textContent = currentDay + '日';
+  document.getElementById('displayWeekday').textContent = wday + '曜日';
+
+  const list = document.getElementById('todayList');
+  const entries = sortByStartTime(Object.entries(dayData));
+
+  if (entries.length === 0) {
+    list.innerHTML = '<div class="no-staff">この日のシフトはありません</div>';
+  } else {
+    list.innerHTML = entries.map(([name, time], i) => {
+      const color = AVATAR_COLORS[NAMES.indexOf(name) % AVATAR_COLORS.length];
+      const hrs = calcHours(time);
+      const disp = formatTime(time);
+      return `
+        <div class="staff-card" style="animation-delay:${i*0.04}s">
+          <div class="avatar" style="background:${color}">${name[0]}</div>
+          <div>
+            <div class="staff-name">${name}</div>
+            <div class="staff-time">${disp}</div>
+          </div>
+          ${hrs ? `<div class="time-badge">${hrs}</div>` : (time === "休み" ? '<div class="time-badge" style="background:#fff0f0;color:#e55;">休み</div>' : '')}
+        </div>`;
+    }).join('');
+  }
+
+  // copy preview
+  const lines = [`📅 ${currentDay}日(${wday}) シフト\n`];
+  entries.forEach(([name, time]) => {
+    lines.push(`・${name}　${formatTime(time)}`);
+  });
+  if (entries.length === 0) lines.push('この日のシフトはなし');
+  document.getElementById('copyPreview').textContent = lines.join('\n');
+}
+
+// ============================================================
+// CLIPBOARD
+// ============================================================
+function copyToClipboard() {
+  const text = document.getElementById('copyPreview').textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById('copyBtn');
+    btn.classList.add('copied');
+    btn.innerHTML = '<span>✅</span> コピーしました！LINEに貼り付けてね';
+    setTimeout(() => {
+      btn.classList.remove('copied');
+      btn.innerHTML = '<span>📋</span> コピーしてLINEに貼り付け';
+    }, 2500);
+  }).catch(() => {
+    alert('コピーできませんでした。テキストを長押しでコピーしてください。');
+  });
+}
+
+// ============================================================
+// SEARCH
+// ============================================================
+function buildPills() {
+  const container = document.getElementById('namePills');
+  NAMES.forEach(name => {
+    const btn = document.createElement('button');
+    btn.className = 'pill';
+    btn.textContent = name;
+    btn.onclick = () => {
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('searchInput').value = name;
+      renderPerson(name);
+    };
+    container.appendChild(btn);
+  });
+}
+
+function onSearch() {
+  const q = document.getElementById('searchInput').value.trim();
+  document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+  if (!q) {
+    document.getElementById('personResult').innerHTML = '<div class="no-result">名前をタップ or 検索して確認！</div>';
+    return;
+  }
+  const match = NAMES.find(n => n.includes(q));
+  if (match) {
+    renderPerson(match);
+    document.querySelectorAll('.pill').forEach(p => { if(p.textContent === match) p.classList.add('active'); });
+  } else {
+    document.getElementById('personResult').innerHTML = `<div class="no-result">「${q}」は見つかりませんでした</div>`;
+  }
+}
+
+function renderPerson(name) {
+  const color = AVATAR_COLORS[NAMES.indexOf(name) % AVATAR_COLORS.length];
+  const myShifts = [];
+
+  for (let d = 16; d <= 31; d++) {
+    if (SHIFTS[d] && SHIFTS[d][name]) {
+      const wday = getWday(d);
+      myShifts.push({ day: d, wday, time: SHIFTS[d][name] });
+    }
+  }
+
+  let html = `
+    <div class="person-title">
+      <div class="dot" style="background:${color}"></div>
+      ${name} の5月後半シフト（${myShifts.length}日）
+    </div>`;
+
+  if (myShifts.length === 0) {
+    html += '<div class="no-result">シフトがありません</div>';
+  } else {
+    html += '<div class="shift-rows">';
+    myShifts.forEach(({ day, wday, time }, i) => {
+      const hrs = calcHours(time);
+      const disp = formatTime(time);
+      const isSun = wday === '日';
+      const isSat = wday === '土';
+      const wdayColor = isSun ? '#e74c3c' : isSat ? '#2e86de' : '#888';
+      html += `
+        <div class="shift-row" style="animation-delay:${i*0.04}s">
+          <div>
+            <div class="shift-day-num">${day}</div>
+            <div class="shift-day-week" style="color:${wdayColor}">${wday}</div>
+          </div>
+          <div>
+            <div class="shift-time-label">${disp}</div>
+          </div>
+          ${hrs ? `<div class="shift-hours">${hrs}</div>` : (time === "休み" ? '<div class="shift-hours" style="background:#fff0f0;color:#e55;">休み</div>' : '')}
+        </div>`;
+    });
+    html += '</div>';
+  }
+
+  document.getElementById('personResult').innerHTML = html;
+}
+
+// ============================================================
+// TABS
+// ============================================================
+function switchTab(id) {
+  document.querySelectorAll('.tab').forEach((t,i) => t.classList.toggle('active', ['today','search'][i] === id));
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('sec-' + id).classList.add('active');
+}
+
+// ============================================================
+// INIT
+// ============================================================
+buildPills();
+initDay();
+</script>
+</body>
+</html>
